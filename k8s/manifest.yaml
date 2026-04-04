@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-resume-system
+  labels:
+    app: ai-resume-system
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ai-resume-system
+  template:
+    metadata:
+      labels:
+        app: ai-resume-system
+    spec:
+      containers:
+      - name: ai-resume-system
+        image: your-docker-hub-username/ai-resume-system:latest
+        ports:
+        - containerPort: 8501
+        resources:
+          limits:
+            memory: "1Gi"
+            cpu: "500m"
+          requests:
+            memory: "512Mi"
+            cpu: "250m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-resume-system-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: ai-resume-system
+  ports:
+  - port: 80
+    targetPort: 8501
+    protocol: TCP
